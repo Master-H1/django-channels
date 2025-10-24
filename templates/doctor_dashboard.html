@@ -90,52 +90,13 @@
 
         <!-- Test Result Panel -->
         <div class="col-md-8">
-          <div class="card shadow-sm">
-            <div class="card-header">
-              <h5>
-                <i class="bi bi-clipboard-heart-fill"></i> Heart Failure Test
-                Results
-              </h5>
-            </div>
-            <div class="card-body table-responsive">
-              <table class="table table-hover">
-                <thead class="table-light">
-                  <tr>
-                    <th>Patient</th>
-                    <th>Chest Pain</th>
-                    <th>BP</th>
-                    <th>Cholesterol</th>
-                    <th>Status</th>
-                    <th>Date</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {% for test in tests %}
-                  <tr>
-                    <td>{{ test.patient_vital_sign.patient.get_full_name }}</td>
-                    <td>{{ test.get_chestPainType_display }}</td>
-                    <td>{{ test.restingBP }}</td>
-                    <td>{{ test.cholesterol }}</td>
-                    <td>
-                      <span
-                        class="badge bg-{% if test.status == 'lab_test_available' %}info{% elif test.status == 'completed' %}success{% else %}secondary{% endif %}"
-                      >
-                        {{ test.get_status_display }}
-                      </span>
-                    </td>
-                    <td>{{ test.created_at|date:"SHORT_DATE_FORMAT" }}</td>
-                  </tr>
-                  {% empty %}
-                  <tr>
-                    <td colspan="6" class="text-center text-muted">
-                      No test records found.
-                    </td>
-                  </tr>
-                  {% endfor %}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          <!-- Button trigger modal -->
+          <a href="{%url 'add-test'%}" class="btn btn-primary mb-3">
+            Add test result
+          </a>
+
+          <!-- All results -->
+          {%include 'partials/test.html'%}
         </div>
       </div>
     </div>
