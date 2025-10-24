@@ -32,6 +32,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    "daphne",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -40,7 +41,9 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "my_app",
     "lab_app",
-    "channels"
+    "channels",
+    'crispy_forms',
+    "crispy_bootstrap5",
 ]
 
 MIDDLEWARE = [
@@ -138,5 +141,10 @@ CHANNEL_LAYERS = {
 
 # message tags
 MESSAGE_TAGS = {
-    messages.ERROR: 'danger',  # ⛳ Change 'error' ➝ 'danger' for Bootstrap
+    messages.ERROR: 'danger',  
 }
+
+# Crispy forms
+CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
+
+CRISPY_TEMPLATE_PACK = "bootstrap5"
